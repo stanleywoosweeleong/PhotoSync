@@ -1410,5 +1410,29 @@ window.PhotoSynMessages = {
   "Updated {time}": {
     "zh": "更新于 {time}",
     "ms": "Dikemas kini {time}"
+  },
+  "Section shortcuts": {
+    "zh": "章节快捷导航",
+    "ms": "Pintasan bahagian"
+  },
+  "Location": {
+    "zh": "位置",
+    "ms": "Lokasi"
+  },
+  "Report": {
+    "zh": "报告",
+    "ms": "Laporan"
+  },
+  "Camera": {
+    "zh": "相机",
+    "ms": "Kamera"
+  },
+  "Log": {
+    "zh": "记录",
+    "ms": "Log"
+  },
+  "Swipe the table sideways to view all columns.": {
+    "zh": "左右滑动表格以查看所有列。",
+    "ms": "Leret jadual ke sisi untuk melihat semua lajur."
   }
 };

@@ -1,0 +1,77 @@
+/* Phone and tablet layout; keep desktop density and native zoom available. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mobile-nav{display:none}
+.hourly-scroll-hint{display:none}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid #95bf7a;outline-offset:3px}
+.hourly-table tbody th{position:sticky;left:0;background:#fff;z-index:1}
+.hourly-table .selected-hour th{background:#e4f0dd}
+.hourly-table thead th:first-child{position:sticky;left:0;background:#edf3e9;z-index:2}
+.hourly-scroll{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:899px){
+  .mobile-nav{display:flex;position:sticky;top:0;z-index:20;gap:4px;overflow-x:auto;background:#162f29;border-bottom:1px solid #557565;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));scrollbar-width:thin}
+  .mobile-nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:8px 10px;color:#f1f8ed;text-decoration:none;font-size:.875rem;font-weight:650;border:1px solid #557565;border-radius:8px;touch-action:manipulation}
+  .mobile-nav a:active{background:#315640}
+  main{padding:0 max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))}
+  .top{padding:14px max(12px,env(safe-area-inset-right)) 14px max(12px,env(safe-area-inset-left));gap:14px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .panel{grid-column:1/-1;padding:18px;scroll-margin-top:76px;border-radius:14px}
+  .location{order:0}.result{order:1}.weather{order:2}.inputs{order:3}.chartpanel{order:4}.briefing{order:5}.day{order:6}.camera{order:7}.history{order:8}.methodology{order:9}
+  .intro{padding:24px 2px}.intro-icon{display:none}
+  .intro h1{font-size:clamp(34px,7vw,52px);line-height:1.08;overflow-wrap:anywhere}
+  .intro p{font-size:1rem;line-height:1.5}
+  .header-tools{min-width:0;max-width:100%;gap:8px}
+  .language-control{flex-wrap:wrap;gap:6px}
+  .language-control select{font-size:1rem;min-height:44px;max-width:190px}
+  .header-right{display:none}
+  button,.button,input[type=number],input[type=text],select,summary{min-height:44px}
+  button,.button{touch-action:manipulation}
+  input[type=number],input[type=text],select,.num input{font-size:1rem;min-height:44px}
+  .textbtn{padding:10px 8px;font-size:.875rem}
+  summary{display:list-item;padding:10px 0;font-size:1rem;line-height:1.45}
+  label{line-height:1.45}
+  .input-row{flex-wrap:wrap;gap:8px}
+  .input-row label{flex:1 1 150px;min-width:0}
+  .num{flex:0 1 auto;max-width:100%}.num input{width:96px}.num span{font-size:.875rem}
+  input[type=range]{height:44px;margin:4px 0}
+  .help,.status,.weather-meta,.legend,.methodology p,.metrics small,.metrics span,.limiting small,.logitem small,.passport-head p,.photo-area p,.passport-metric small,.leaf-colour small{font-size:.875rem;line-height:1.55}
+  .source{display:block;margin:3px 0 0;font-size:.8125rem}
+  .tag{font-size:.8125rem;max-width:100%;white-space:normal}
+  .panel-head{gap:10px;align-items:start}
+  .panel-head>div{min-width:0;flex:1 1 180px}
+  .metrics strong{font-size:1.5rem}.metrics>div{padding:14px 12px}
+  .weather-grid,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3>div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}
+  .weather-grid>div:nth-child(n){border-right:0;border-bottom:1px solid var(--line)}
+  .weather-grid>div:nth-child(odd){border-right:1px solid var(--line)}
+  .weather-grid>div:nth-last-child(-n+2){border-bottom:0}
+  .weather-time{flex-wrap:wrap}.weather-time label{flex-basis:100%}
+  .forecast-charts{grid-template-columns:minmax(0,1fr);gap:18px}
+  canvas:not(#leafCanvas){height:250px;max-width:100%}
+  .forecast-metrics{grid-template-columns:1fr}
+  .forecast-metrics>div{border-right:0;border-bottom:1px solid var(--line)}
+  .forecast-metrics>div:last-child{border-bottom:0}
+  .hourly-scroll-hint{display:block}
+  .hourly-scroll{max-width:100%;max-height:65vh;max-height:65svh}
+  .hourly-table caption{white-space:normal;min-width:240px}
+  .hourly-table th,.hourly-table td{padding:14px 12px}
+  .camera-buttons{gap:10px}.camera-buttons>*{flex:1 1 140px;min-width:0}
+  .filebtn{min-height:48px}
+  .check{min-height:44px;line-height:1.5;padding:6px 0}
+  .check input{flex-shrink:0;width:24px;height:24px}
+  .photo-area canvas{touch-action:pan-y pinch-zoom}
+  .photo-prompt{scroll-margin-top:76px}
+  .passport-head{flex-wrap:wrap}.passport-head .tag{max-width:100%}
+  .gray-reference div,.sample-swatches div,.sample-swatches b{font-size:.875rem;line-height:1.4}
+  .leaf-colour{grid-template-columns:38px minmax(0,1fr)}.leaf-colour>div:last-child{grid-column:2}
+  footer{padding:20px max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-size:.875rem}
+}
+@media(max-width:379px){
+  .panel{padding:14px}
+  .top{align-items:start}.header-tools{width:100%}.language-control{width:100%;justify-content:space-between}.language-control select{flex:1;max-width:210px}
+  .coord-grid{grid-template-columns:1fr;gap:12px}
+  .num{width:100%;justify-content:flex-end}
+  .briefing-metrics{grid-template-columns:1fr}
+  .briefing-metrics>div{border-right:0;border-bottom:1px solid var(--line)}
+  .briefing-metrics>div:last-child{border-bottom:0}
+  .solar-metrics{grid-template-columns:1fr}.solar-metrics>div:last-child{grid-column:auto}
+}
