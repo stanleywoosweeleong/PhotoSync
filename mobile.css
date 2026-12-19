@@ -75,3 +75,9 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid #95bf7a;outline-offse
   .briefing-metrics>div:last-child{border-bottom:0}
   .solar-metrics{grid-template-columns:1fr}.solar-metrics>div:last-child{grid-column:auto}
 }
+
+/* Compact language picker shared by desktop and mobile. */
+.header-tools{width:auto;flex:0 0 auto}
+.language-control{width:auto;flex-wrap:nowrap;justify-content:flex-start;gap:7px}
+.language-globe{width:22px;height:22px;flex:none}
+.language-control select{flex:0 0 auto;width:5.25rem;max-width:5.25rem;min-height:44px;font-size:1rem;padding-left:10px;padding-right:28px}
