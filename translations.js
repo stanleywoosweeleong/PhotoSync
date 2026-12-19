@@ -1380,7 +1380,7 @@ window.PhotoSynMessages = {
     "ms": "Menggunakan tetapan tanaman dan pengiraan terpilih. Waktu mengikut lokasi ramalan. Jumlah harian turut merangkumi respirasi 00:00–06:00."
   },
   "Forget saved location": {
-    "zh": "忘记已保存位置",
+    "zh": "清除已保存位置",
     "ms": "Lupakan lokasi disimpan"
   },
   "One location is remembered on this device. Opening the app refreshes its forecast using Open-Meteo. A new location replaces the previous one.": {
