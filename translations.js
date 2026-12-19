@@ -1,4 +1,3 @@
-/* English source text is the stable translation key. */
 window.PhotoSynMessages = {
   "PhotoSyn · Field Lab": {
     "zh": "PhotoSyn · 田间实验室",
@@ -1299,5 +1298,117 @@ window.PhotoSynMessages = {
   "Not reachable": {
     "zh": "无法达到",
     "ms": "Tidak dapat dicapai"
+  },
+  "Refresh report": {
+    "zh": "刷新报告",
+    "ms": "Muat semula laporan"
+  },
+  "Forecast rain": {
+    "zh": "预报降雨",
+    "ms": "Hujan ramalan"
+  },
+  "Reference ET₀": {
+    "zh": "参考蒸散量 ET₀",
+    "ms": "ET₀ rujukan"
+  },
+  "Maximum forecast VPD": {
+    "zh": "预报最大 VPD",
+    "ms": "VPD ramalan maksimum"
+  },
+  "mm/day": {
+    "zh": "mm/天",
+    "ms": "mm/hari"
+  },
+  "Reference ET₀ is atmospheric demand over a reference crop, not an irrigation prescription. Forecast estimates cannot confirm soil water stress or whole-tree carbon balance.": {
+    "zh": "参考 ET₀ 表示参考作物的大气蒸散需求，并非灌溉处方。预报估算无法确认土壤水分胁迫或整树碳平衡。",
+    "ms": "ET₀ rujukan ialah permintaan atmosfera bagi tanaman rujukan, bukan preskripsi pengairan. Anggaran ramalan tidak boleh mengesahkan tekanan air tanah atau imbangan karbon seluruh pokok."
+  },
+  "Morning": {
+    "zh": "早晨",
+    "ms": "Pagi"
+  },
+  "Afternoon": {
+    "zh": "下午",
+    "ms": "Petang"
+  },
+  "Evening": {
+    "zh": "傍晚",
+    "ms": "Senja"
+  },
+  "Forecast estimates, not measured uptake. Water sufficiency and canopy exposure are assumptions.": {
+    "zh": "这些是预报估算，并非实测吸收量。水分充足度和冠层光照均为假设。",
+    "ms": "Ini anggaran ramalan, bukan serapan terukur. Kecukupan air dan pendedahan kanopi ialah andaian."
+  },
+  "Projected leaf deficit: check sustained shade, plant condition and the model assumptions before taking action.": {
+    "zh": "预计叶片亏缺：采取措施前，请检查持续遮阴、植株状况及模型假设。",
+    "ms": "Unjuran defisit daun: semak teduhan berterusan, keadaan tumbuhan dan andaian model sebelum bertindak."
+  },
+  "Some hours have VPD at or above 2 kPa. Check leaf condition and soil moisture; this is a screening flag, not a crop-specific irrigation threshold.": {
+    "zh": "部分时段 VPD 达到或超过 2 kPa。请检查叶片状态及土壤水分；这只是筛查提示，并非特定作物的灌溉阈值。",
+    "ms": "Sesetengah jam mempunyai VPD sekurang-kurangnya 2 kPa. Semak keadaan daun dan kelembapan tanah; ini petunjuk saringan, bukan ambang pengairan khusus tanaman."
+  },
+  "Rain is forecast. Verify actual rainfall and soil moisture before changing irrigation.": {
+    "zh": "预计有降雨。调整灌溉前，请核实实际降雨及土壤水分。",
+    "ms": "Hujan diramalkan. Sahkan hujan sebenar dan kelembapan tanah sebelum mengubah pengairan."
+  },
+  "Plan field checks around the predicted uptake windows and inspect representative leaves.": {
+    "zh": "结合预测吸收时段安排田间检查，并检查有代表性的叶片。",
+    "ms": "Rancang pemeriksaan lapangan mengikut tempoh serapan ramalan dan periksa daun yang mewakili tanaman."
+  },
+  "Inspect for wilting and compare actual light and leaf temperature with the forecast.": {
+    "zh": "检查是否萎蔫，并将实际光照、叶温与预报进行比较。",
+    "ms": "Periksa kelayuan dan bandingkan cahaya serta suhu daun sebenar dengan ramalan."
+  },
+  "This remains a forecast-based daily balance, not a measured end-of-day result. Record actual rain and irrigation.": {
+    "zh": "这仍是基于预报的每日碳平衡，并非日终实测结果。请记录实际降雨及灌溉。",
+    "ms": "Ini masih imbangan harian berasaskan ramalan, bukan hasil terukur pada akhir hari. Catat hujan dan pengairan sebenar."
+  },
+  "Your local field report": {
+    "zh": "您的本地田间报告",
+    "ms": "Laporan lapangan setempat anda"
+  },
+  "Morning, afternoon and evening estimates for the location selected on this device.": {
+    "zh": "为此设备所选位置提供早晨、下午及傍晚估算。",
+    "ms": "Anggaran pagi, petang dan senja bagi lokasi yang dipilih pada peranti ini."
+  },
+  "Use current GPS or enter coordinates to get your local report.": {
+    "zh": "使用当前位置 GPS 或输入坐标，获取本地报告。",
+    "ms": "Gunakan GPS semasa atau masukkan koordinat untuk mendapatkan laporan setempat."
+  },
+  "Uses your selected crop and calculation settings. Times are local to the forecast location. The daily total also includes 00:00–06:00 respiration.": {
+    "zh": "使用您所选作物及计算设置。时间为预报位置的当地时间。每日总量也包含 00:00–06:00 的呼吸。",
+    "ms": "Menggunakan tetapan tanaman dan pengiraan terpilih. Waktu mengikut lokasi ramalan. Jumlah harian turut merangkumi respirasi 00:00–06:00."
+  },
+  "Forget saved location": {
+    "zh": "忘记已保存位置",
+    "ms": "Lupakan lokasi disimpan"
+  },
+  "One location is remembered on this device. Opening the app refreshes its forecast using Open-Meteo. A new location replaces the previous one.": {
+    "zh": "此设备记住一个位置。打开应用时通过 Open-Meteo 刷新预报。新位置将替换旧位置。",
+    "ms": "Satu lokasi diingati pada peranti ini. Membuka aplikasi memuat semula ramalannya melalui Open-Meteo. Lokasi baharu menggantikan lokasi terdahulu."
+  },
+  "Incomplete forecast: missing totals are not treated as zero.": {
+    "zh": "预报不完整：缺失总量不会按零处理。",
+    "ms": "Ramalan tidak lengkap: jumlah yang tiada tidak dianggap sifar."
+  },
+  "Forecast is over three hours old. Refresh before making field decisions.": {
+    "zh": "预报已超过三小时。作出田间决策前请刷新。",
+    "ms": "Ramalan berusia lebih tiga jam. Muat semula sebelum membuat keputusan lapangan."
+  },
+  "Forecast report for your selected location": {
+    "zh": "所选位置的预报报告",
+    "ms": "Laporan ramalan untuk lokasi terpilih"
+  },
+  "Saved location restored. Refreshing your local report…": {
+    "zh": "已恢复保存的位置。正在刷新本地报告…",
+    "ms": "Lokasi disimpan dipulihkan. Memuat semula laporan setempat…"
+  },
+  "Saved location cleared from this device. Existing field logs are unchanged.": {
+    "zh": "已从此设备清除保存的位置。现有田间记录保持不变。",
+    "ms": "Lokasi disimpan telah dipadam daripada peranti ini. Log lapangan sedia ada tidak berubah."
+  },
+  "Updated {time}": {
+    "zh": "更新于 {time}",
+    "ms": "Dikemas kini {time}"
   }
 };

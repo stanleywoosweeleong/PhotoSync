@@ -30,7 +30,7 @@ function build(weather,p,calculate){
   if(valid)validHours++;
   cumulative=valid&&cumulative!==null?cumulative+carbon:null;
   cumulativeLight=valid&&cumulativeLight!==null?cumulativeLight+light:null;
-  return {cloud:finite(h.cloud_cover?.[i])?h.cloud_cover[i]:null,compensation:valid?compensation({...p,temp,air:temp,rh},calculate):null,hour:hour+.5,start:hour,end:hour+1,label:String(hour).padStart(2,'0')+':00–'+String(hour+1).padStart(2,'0')+':00',ppfd:valid?ppfd:null,net:valid?r.net:null,gross:valid?r.gross:null,carbon,leafMg:valid?carbon*p.area/10:null,cumulative,cumulativeLeafMg:cumulative===null?null:cumulative*p.area/10};
+  return {vpd:valid?r.vpd:null,limiter:valid?r.limiter:null,cloud:finite(h.cloud_cover?.[i])?h.cloud_cover[i]:null,compensation:valid?compensation({...p,temp,air:temp,rh},calculate):null,hour:hour+.5,start:hour,end:hour+1,label:String(hour).padStart(2,'0')+':00–'+String(hour+1).padStart(2,'0')+':00',ppfd:valid?ppfd:null,net:valid?r.net:null,gross:valid?r.gross:null,carbon,leafMg:valid?carbon*p.area/10:null,cumulative,cumulativeLeafMg:cumulative===null?null:cumulative*p.area/10};
  });
  const dayIndex=weather.daily?.time?.indexOf(date)??-1;
  const solar=key=>{const value=weather.daily?.[key]?.[dayIndex];return typeof value==='string'&&value.startsWith(date+'T')&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)?value.slice(11,16):null};
