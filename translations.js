@@ -1,4 +1,12 @@
 window.PhotoSynMessages = {
+  "Today’s field report": {
+    "zh": "今日田间报告",
+    "ms": "Laporan lapangan hari ini"
+  },
+  "How the daily estimate works": {
+    "zh": "每日估算的原理",
+    "ms": "Cara anggaran harian dikira"
+  },
   "PhotoSyn · Field Lab": {
     "zh": "PhotoSyn · 田间实验室",
     "ms": "PhotoSyn · Makmal Lapangan"
