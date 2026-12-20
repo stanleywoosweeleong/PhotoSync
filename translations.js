@@ -1512,7 +1512,7 @@ window.PhotoSynMessages = {
     "ms": "Lupakan lokasi disimpan"
   },
   "One location is remembered on this device. Opening the app refreshes its forecast using Open-Meteo. A new location replaces the previous one.": {
-    "zh": "此设备记住一个位置。打开应用时通过 Open-Meteo 刷新预报。新位置将替换旧位置。",
+    "zh": "此设备记住一个位置。打开软件时通过 Open-Meteo 刷新预报。新位置将替换旧位置。",
     "ms": "Satu lokasi diingati pada peranti ini. Membuka aplikasi memuat semula ramalannya melalui Open-Meteo. Lokasi baharu menggantikan lokasi terdahulu."
   },
   "Incomplete forecast: missing totals are not treated as zero.": {
@@ -1562,5 +1562,9 @@ window.PhotoSynMessages = {
   "Swipe the table sideways to view all columns.": {
     "zh": "左右滑动表格以查看所有列。",
     "ms": "Leret jadual ke sisi untuk melihat semua lajur."
+  },
+  "No verdict: this forecast is out of date. Refresh it on the Location tab.": {
+    "zh": "无法得出结论：此预报已过时。请在“位置”页刷新。",
+    "ms": "Tiada keputusan: ramalan ini sudah lapuk. Muat semula di tab Lokasi."
   }
 };

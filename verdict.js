@@ -3,7 +3,8 @@
 (function(root){
 'use strict';
 const finite=Number.isFinite;
-const SUGAR_PER_CO2=30/44; // g carbohydrate (CH₂O) per g CO₂ fixed
+function stale(weather,date){if(!weather.fetchedAt||Date.now()-weather.fetchedAt>3*3600000)return true;try{return new Intl.DateTimeFormat('en-CA',{timeZone:weather.timezone||undefined,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())!==date}catch{return false}}
+ const SUGAR_PER_CO2=30/44; // g carbohydrate (CH₂O) per g CO₂ fixed
 const advice={
  'Light availability':'Cloud or low light. This is normal weather, so there is nothing to do.',
  'Heat':'The leaves slow down in the hottest hours. Keeping the soil moist and mulched helps the tree cope.',
@@ -23,7 +24,10 @@ function mainLimiter(rows,p){
 function verdict(weather,p){
  if(!weather?.hourly?.time?.length)return {state:'none',reason:'Load today’s weather on the Location tab to get a verdict.'};
  const f=root.ForecastProjection.build(weather,p,root.PhotoSynModel.calculate);
- if(!f||f.validHours===0)return {state:'none',reason:'No verdict: complete all calculation inputs on the Location tab.'};
+ const inputsOk=root.PhotoSynModel.inputKeys.filter(k=>!['ppfd','temp','air','rh'].includes(k)).every(k=>finite(p[k]));
+ if(!f||!inputsOk)return {state:'none',reason:'No verdict: complete all calculation inputs on the Location tab.'};
+ // Loud failure over stale data: a forecast from hours ago or an earlier day gives no verdict.
+ if(stale(weather,f.date))return {state:'none',reason:'No verdict: this forecast is out of date. Refresh it on the Location tab.'};
  if(!f.complete||!f.balance||!finite(f.daily))return {state:'none',reason:'No verdict: the forecast is missing '+(24-f.validHours)+' of 24 hours, so the day cannot be added up. Try Refresh or another weather model.'};
  const state=f.balance==='surplus'?'gain':f.balance==='deficit'?'deficit':'even';
  return {state,co2:f.daily,sugar:f.daily*SUGAR_PER_CO2,limiter:mainLimiter(f.rows,p),date:f.date};
