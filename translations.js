@@ -348,16 +348,16 @@ window.PhotoSynMessages = {
     "ms": "Tersuai"
   },
   "Incident PPFD": {
-    "zh": "入射 PPFD",
-    "ms": "PPFD tuju"
+    "zh": "光照强度（PPFD）",
+    "ms": "Keamatan cahaya (PPFD)"
   },
   "Manual": {
     "zh": "手动",
     "ms": "Manual"
   },
   "PPFD slider": {
-    "zh": "PPFD 滑块",
-    "ms": "Peluncur PPFD"
+    "zh": "光照强度滑块",
+    "ms": "Peluncur keamatan cahaya"
   },
   "Leaf temperature": {
     "zh": "叶温",
@@ -444,8 +444,8 @@ window.PhotoSynMessages = {
     "ms": "Respons cahaya"
   },
   "Net CO₂ vs. incident PPFD, other inputs fixed": {
-    "zh": "净 CO₂ 与入射 PPFD 的关系，其他输入固定",
-    "ms": "CO₂ bersih berbanding PPFD tuju, input lain kekal"
+    "zh": "净 CO₂ 与光照强度（PPFD）的关系，其他输入固定",
+    "ms": "CO₂ bersih berbanding keamatan cahaya (PPFD), input lain kekal"
   },
   "SIMULATION": {
     "zh": "模拟",
@@ -508,16 +508,12 @@ window.PhotoSynMessages = {
     "ms": "Kadar & cahaya setiap jam"
   },
   "Hourly estimated PPFD and net CO2 rate": {
-    "zh": "逐小时估算 PPFD 与净 CO₂ 速率",
-    "ms": "Anggaran PPFD dan kadar CO₂ bersih setiap jam"
+    "zh": "逐小时估算光照强度（PPFD）与净 CO₂ 速率",
+    "ms": "Anggaran keamatan cahaya (PPFD) dan kadar CO₂ bersih setiap jam"
   },
   "Net CO₂ rate": {
     "zh": "净 CO₂ 速率",
     "ms": "Kadar CO₂ bersih"
-  },
-  "PPFD (right axis)": {
-    "zh": "PPFD（右轴）",
-    "ms": "PPFD (paksi kanan)"
   },
   "Accumulated net CO₂": {
     "zh": "累积净 CO₂",
@@ -1400,8 +1396,8 @@ window.PhotoSynMessages = {
     "ms": "% · akhir jam"
   },
   "Compensation PPFD": {
-    "zh": "补偿点 PPFD",
-    "ms": "PPFD pampasan"
+    "zh": "补偿点光照（PPFD）",
+    "ms": "Cahaya titik pampasan (PPFD)"
   },
   "Projected surplus": {
     "zh": "预计盈余",
@@ -1566,5 +1562,77 @@ window.PhotoSynMessages = {
   "No verdict: this forecast is out of date. Refresh it on the Location tab.": {
     "zh": "无法得出结论：此预报已过时。请在“位置”页刷新。",
     "ms": "Tiada keputusan: ramalan ini sudah lapuk. Muat semula di tab Lokasi."
+  },
+  "A mobile field calculator for estimated leaf photosynthesis, with GPS-based Open-Meteo weather and camera leaf analysis. Free, by Woo Brothers.": {
+    "zh": "移动田间叶片光合作用估算器，结合 GPS 定位的 Open-Meteo 天气和相机叶片分析。免费软件，由 Woo Brothers 制作。",
+    "ms": "Kalkulator lapangan mudah alih untuk anggaran fotosintesis daun, dengan cuaca Open-Meteo berasaskan GPS dan analisis daun menggunakan kamera. Percuma, oleh Woo Brothers."
+  },
+  "Light (PPFD)": {
+    "zh": "光照强度（PPFD）",
+    "ms": "Keamatan cahaya (PPFD)"
+  },
+  "Light": {
+    "zh": "光照",
+    "ms": "Cahaya"
+  },
+  "Light, PPFD (µmol/m²/s)": {
+    "zh": "光照强度 PPFD（µmol/m²/s）",
+    "ms": "Keamatan cahaya, PPFD (µmol/m²/s)"
+  },
+  "Share this app": {
+    "zh": "分享这个软件",
+    "ms": "Kongsi aplikasi ini"
+  },
+  "Scan this code with a phone camera to open the app.": {
+    "zh": "用手机相机扫描二维码，即可打开软件。",
+    "ms": "Imbas kod ini dengan kamera telefon untuk membuka aplikasi."
+  },
+  "More apps:": {
+    "zh": "更多软件：",
+    "ms": "Lagi aplikasi:"
+  },
+  "Share on WhatsApp": {
+    "zh": "分享到 WhatsApp",
+    "ms": "Kongsi di WhatsApp"
+  },
+  "Copy link": {
+    "zh": "复制链接",
+    "ms": "Salin pautan"
+  },
+  "More options": {
+    "zh": "更多选项",
+    "ms": "Pilihan lain"
+  },
+  "Link copied": {
+    "zh": "链接已复制",
+    "ms": "Pautan disalin"
+  },
+  "Couldn't copy automatically. The link is selected; copy it from there.": {
+    "zh": "无法自动复制。链接已选中，请从那里复制。",
+    "ms": "Tidak dapat menyalin secara automatik. Pautan telah dipilih; salin dari situ."
+  },
+  "Close": {
+    "zh": "关闭",
+    "ms": "Tutup"
+  },
+  "Text size: normal": {
+    "zh": "字体大小：正常",
+    "ms": "Saiz teks: biasa"
+  },
+  "Text size: large": {
+    "zh": "字体大小：大",
+    "ms": "Saiz teks: besar"
+  },
+  "Text size: extra large": {
+    "zh": "字体大小：特大",
+    "ms": "Saiz teks: sangat besar"
+  },
+  "PhotoSyn Field Lab: see whether your crop's leaves gain or lose sugar today, from your local weather forecast. Free.": {
+    "zh": "PhotoSyn 田间实验室：根据当地天气预报，查看作物叶片今天是积累糖分还是消耗糖分。免费使用。",
+    "ms": "PhotoSyn Makmal Lapangan: lihat sama ada daun tanaman anda menambah atau kehilangan gula hari ini, berdasarkan ramalan cuaca tempatan. Percuma."
+  },
+  "QR code: {url}": {
+    "zh": "二维码：{url}",
+    "ms": "Kod QR: {url}"
   }
 };
