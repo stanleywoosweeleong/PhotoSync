@@ -156,3 +156,4 @@ html.picking,html.picking body{overflow:hidden}
 .gauge-caption{font-size:.875rem}
 .night-note{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:9px 12px;border-radius:8px;background:#e9edf5;color:#1d2a44;font-size:1.0625rem;font-weight:650;line-height:1.4}
 .night-note span{font-size:1.25rem}
+.night-note[hidden]{display:none}
