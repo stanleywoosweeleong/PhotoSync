@@ -127,7 +127,9 @@ let resizeFrame;window.addEventListener('resize',()=>{cancelAnimationFrame(resiz
 function forecastOld(){if(!weather||!requested)return false;if(Date.now()-(weather.fetchedAt||0)>3600000)return true;try{return new Intl.DateTimeFormat('en-CA',{timeZone:weather.timezone||undefined,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())!==(weather.current?.time||'').slice(0,10)}catch{return false}}
 function refreshIfOld(){if(document.visibilityState==='hidden'||$('fetchWeather').disabled)return;if(forecastOld())fetchWeather({lat:requested.lat,lon:requested.lon});else if(weather)render()}
 document.addEventListener('visibilitychange',refreshIfOld);setInterval(refreshIfOld,10*60000);restoreSettings();loadLog();render();try{const saved=JSON.parse(localStorage.getItem('photosyn-location')||'null');if(saved&&finite(saved.lat)&&finite(saved.lon)&&modelNames[saved.model]){$('lat').value=saved.lat;$('lon').value=saved.lon;$('model').value=saved.model;status('weatherStatus','Saved location restored. Refreshing your local report…');fetchWeather(validCoords())}}catch{}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+// A new version took over this page: offer a one-tap reload so the screen matches the new files.
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||document.getElementById('updateToast'))return;const b=document.createElement('button');b.type='button';b.id='updateToast';b.className='update-toast';b.textContent='A new version is ready. Tap to update.';b.addEventListener('click',()=>location.reload());document.body.append(b)})}
 
 window.addEventListener('photosyn-language-change',()=>{render();showLog();window.PhotoSynI18n.apply();});
 

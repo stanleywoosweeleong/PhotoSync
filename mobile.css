@@ -187,3 +187,12 @@ footer .wb-row{display:inline-block;margin-top:8px;color:inherit}footer .wb-link
 .btn-sec{background:#fffdf8;color:var(--ink);border:1px solid #9fb3a6}
 .btn-sec[hidden]{display:none}
 .share-status{margin:0;min-height:1.4em;font-size:1rem;font-weight:600;color:#1f5a40}.share-status.error{color:#8f2a1b}
+/* One header row: logo and title on the left, language / Aa / Share at the top right. */
+.top{flex-wrap:nowrap;align-items:center}
+.top .brand{min-width:0;flex:1 1 auto}
+.top .brand>div{min-width:0}
+.top .header-tools{width:auto;flex:0 0 auto;flex-wrap:nowrap;gap:6px;margin-left:auto}
+.top .language-control{width:auto;min-height:44px;padding:0 10px}
+.top .icon-control{min-width:44px;padding:0 8px}
+@media(max-width:400px){.top{gap:8px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.brand{gap:8px}.brandmark{width:40px;height:40px}.brandmark svg{width:30px;height:30px}.brand b{font-size:21px}.top .header-tools{gap:5px}.top .language-control{padding:0 8px;font-size:1rem}.top .icon-control{min-width:42px;padding:0 6px}}
+.update-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;width:min(92vw,420px);min-height:52px;padding:12px 16px;border:0;border-radius:12px;background:#162f29;color:#fff;font:600 1.0625rem system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);cursor:pointer}

@@ -1634,5 +1634,9 @@ window.PhotoSynMessages = {
   "QR code: {url}": {
     "zh": "二维码：{url}",
     "ms": "Kod QR: {url}"
+  },
+  "A new version is ready. Tap to update.": {
+    "zh": "新版本已就绪，点此更新。",
+    "ms": "Versi baharu sedia. Ketik untuk mengemas kini."
   }
 };
