@@ -138,18 +138,18 @@ html.picking,html.picking body{overflow:hidden}
 .choice-field{display:block;margin-top:14px}
 .weather-time .choice-field{flex:1 1 100%;margin-top:0}
 .choice-title{display:block;font-size:1rem;font-weight:650;color:#1f3329;margin-bottom:8px}
-.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(6.25rem,1fr))}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .choices.stack{grid-template-columns:1fr}
 .choices.hours{grid-template-columns:repeat(auto-fill,minmax(4.25rem,1fr));gap:6px}
 .choice{min-height:48px;padding:8px 10px;border:2px solid #9fb39f;border-radius:8px;background:#fbfaf5;color:#1f3329;font-size:1.0625rem;font-weight:600;line-height:1.25;text-align:center;overflow-wrap:anywhere;touch-action:manipulation}
 .choices.hours .choice{min-height:44px;padding:6px 4px;font-size:1rem;font-variant-numeric:tabular-nums}
 .choice[aria-pressed="true"]{background:#2c644c;border-color:#2c644c;color:#fff}
-.choice[aria-pressed="true"]::before{content:"✓ "}
-.choices.hours .choice[aria-pressed="true"]::before{content:none}
+.choices.stack .choice[aria-pressed="true"]::before{content:"✓ "}
 .choice:disabled{opacity:.55}
 .choice-empty{margin:0;padding:12px;border:2px dashed #9fb39f;border-radius:8px;font-size:1rem;font-weight:600;color:#33453b;background:#fbfaf5}
 
 /* Readable helper text: large, medium weight, dark ink (no light grey or green). */
+label{font-size:1.0625rem}
 .source{display:block;margin:3px 0 0;font-size:1rem;font-weight:600;color:#2f4a3a}
 .help,.status,.weather-meta,.legend,.methodology p,.metrics small,.metrics span,.limiting small,.logitem small,.passport-head p,.photo-area p,.passport-metric small,.leaf-colour small,.num span,.gauge-center small,.gauge-labels,.panel-head p,h2+p{font-size:max(.9375rem,15px);font-weight:500;line-height:1.5}
 .tag{font-size:.875rem}
