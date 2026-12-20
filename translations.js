@@ -1,4 +1,8 @@
 window.PhotoSynMessages = {
+  "Night: no sunlight": {
+    "zh": "夜间，无阳光",
+    "ms": "Waktu malam: tiada cahaya matahari"
+  },
   "Today’s carbon verdict": {
     "zh": "今日碳收支结论",
     "ms": "Keputusan karbon hari ini"

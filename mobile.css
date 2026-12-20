@@ -125,11 +125,34 @@ html.picking,html.picking body{overflow:hidden}
 .verdict-why b{display:block;font-size:1.125rem}
 .verdict-why p{font-size:1.0625rem;line-height:1.55;margin:6px 0 0}
 .verdict-limit{font-size:1rem;line-height:1.55;color:#2c3b33;margin:14px 0 0;font-weight:500}
-.verdict[data-state="gain"]{background:#e6f4e1;border-color:#2b694c}.verdict[data-state="gain"] .verdict-headline{color:#1d5b3a}
-.verdict[data-state="even"]{background:#fff3dd;border-color:#c9922e}.verdict[data-state="even"] .verdict-headline{color:#7a5512}
-.verdict[data-state="deficit"]{background:#fbe9e4;border-color:#b0472f}.verdict[data-state="deficit"] .verdict-headline{color:#8f3420}
-.verdict[data-state="none"]{background:#f7f2e6;border-color:#8d641b}.verdict[data-state="none"] .verdict-headline{color:#6e4d10}
+.verdict[data-state="gain"]{background:#e6f4e1;border-color:#2b694c}.verdict[data-state="gain"] .verdict-headline{color:#1c5738}
+.verdict[data-state="even"]{background:#fff3dd;border-color:#c9922e}.verdict[data-state="even"] .verdict-headline{color:#64460f}
+.verdict[data-state="deficit"]{background:#fbe9e4;border-color:#b0472f}.verdict[data-state="deficit"] .verdict-headline{color:#87311e}
+.verdict[data-state="none"]{background:#f7f2e6;border-color:#8d641b}.verdict[data-state="none"] .verdict-headline{color:#65470f}
 .now-line{margin:12px 0 0;padding:10px 12px;border-radius:9px;font-size:1.0625rem;font-weight:650;line-height:1.45}
 .now-line:empty{display:none}
-.now-line[data-state="gain"]{background:#e6f4e1;color:#1d5b3a}
-.now-line[data-state="loss"]{background:#fbe9e4;color:#8f3420}
+.now-line[data-state="gain"]{background:#e6f4e1;color:#1c5738}
+.now-line[data-state="loss"]{background:#fbe9e4;color:#87311e}
+
+/* Tappable button groups that replace dropdowns (choices.js). */
+.choice-field{display:block;margin-top:14px}
+.weather-time .choice-field{flex:1 1 100%;margin-top:0}
+.choice-title{display:block;font-size:1rem;font-weight:650;color:#1f3329;margin-bottom:8px}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(6.25rem,1fr))}
+.choices.stack{grid-template-columns:1fr}
+.choices.hours{grid-template-columns:repeat(auto-fill,minmax(4.25rem,1fr));gap:6px}
+.choice{min-height:48px;padding:8px 10px;border:2px solid #9fb39f;border-radius:8px;background:#fbfaf5;color:#1f3329;font-size:1.0625rem;font-weight:600;line-height:1.25;text-align:center;overflow-wrap:anywhere;touch-action:manipulation}
+.choices.hours .choice{min-height:44px;padding:6px 4px;font-size:1rem;font-variant-numeric:tabular-nums}
+.choice[aria-pressed="true"]{background:#2c644c;border-color:#2c644c;color:#fff}
+.choice[aria-pressed="true"]::before{content:"✓ "}
+.choices.hours .choice[aria-pressed="true"]::before{content:none}
+.choice:disabled{opacity:.55}
+.choice-empty{margin:0;padding:12px;border:2px dashed #9fb39f;border-radius:8px;font-size:1rem;font-weight:600;color:#33453b;background:#fbfaf5}
+
+/* Readable helper text: large, medium weight, dark ink (no light grey or green). */
+.source{display:block;margin:3px 0 0;font-size:1rem;font-weight:600;color:#2f4a3a}
+.help,.status,.weather-meta,.legend,.methodology p,.metrics small,.metrics span,.limiting small,.logitem small,.passport-head p,.photo-area p,.passport-metric small,.leaf-colour small,.num span,.gauge-center small,.gauge-labels,.panel-head p,h2+p{font-size:max(.9375rem,15px);font-weight:500;line-height:1.5}
+.tag{font-size:.875rem}
+.gauge-caption{font-size:.875rem}
+.night-note{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:9px 12px;border-radius:8px;background:#e9edf5;color:#1d2a44;font-size:1.0625rem;font-weight:650;line-height:1.4}
+.night-note span{font-size:1.25rem}
