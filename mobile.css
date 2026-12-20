@@ -80,4 +80,14 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid #95bf7a;outline-offse
 .header-tools{width:auto;flex:0 0 auto}
 .language-control{width:auto;flex-wrap:nowrap;justify-content:flex-start;gap:7px}
 .language-globe{width:22px;height:22px;flex:none}
-.language-control select{flex:0 0 auto;width:5.25rem;max-width:5.25rem;min-height:44px;font-size:1rem;padding-left:10px;padding-right:28px}
+.language-control{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #557565;border-radius:8px;background:transparent;color:#f1f8ed;font-size:1.0625rem;font-weight:600;white-space:nowrap}
+.language-control:hover{background:#1f3d35}
+/* Full-screen language picker: first launch, and when the header button is tapped. */
+#langpick{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+#langpick[hidden]{display:none}
+#langpick:focus{outline:0}
+#langpick img{width:88px;height:88px}
+#langpick .lptitle{margin:0 0 14px;font-size:1.5rem;font-weight:700;color:var(--ink);text-align:center}
+#langpick button{width:min(18rem,84vw);min-height:58px;border:2px solid var(--green);border-radius:8px;background:#fff;color:var(--ink);font-size:1.25rem;font-weight:600}
+#langpick button:active{background:var(--lime)}
+html.picking,html.picking body{overflow:hidden}
