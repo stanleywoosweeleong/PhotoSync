@@ -161,7 +161,7 @@ label{font-size:1.0625rem}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 /* Header icon buttons: Aa text size and Share. */
 .icon-control{justify-content:center;min-width:46px;padding:0 10px}
-.icon-control svg{width:22px;height:22px}
+.icon-control svg{width:22px;height:22px;flex:none;display:block}
 .icon-control .aa{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1}
 #sizeBtn[data-level="1"]{background:#2b4d41}#sizeBtn[data-level="2"]{background:#3d6556}
 @media(max-width:420px){.header-tools{gap:6px}.icon-control{min-width:44px;padding:0 8px}}
