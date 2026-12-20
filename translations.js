@@ -1,4 +1,120 @@
 window.PhotoSynMessages = {
+  "Today’s carbon verdict": {
+    "zh": "今日碳收支结论",
+    "ms": "Keputusan karbon hari ini"
+  },
+  "Carbon gain": {
+    "zh": "碳盈余",
+    "ms": "Untung karbon"
+  },
+  "Break-even": {
+    "zh": "收支持平",
+    "ms": "Seimbang"
+  },
+  "Carbon deficit": {
+    "zh": "碳亏损",
+    "ms": "Defisit karbon"
+  },
+  "No verdict yet": {
+    "zh": "暂无结论",
+    "ms": "Belum ada keputusan"
+  },
+  "Today the leaves make more sugar than they burn.": {
+    "zh": "今天叶片制造的糖多于消耗的糖。",
+    "ms": "Hari ini daun menghasilkan lebih banyak gula daripada yang dibakar."
+  },
+  "Today the leaves make about as much sugar as they burn.": {
+    "zh": "今天叶片制造的糖与消耗的糖大致相当。",
+    "ms": "Hari ini daun menghasilkan gula lebih kurang sama dengan yang dibakar."
+  },
+  "Today the leaves burn more sugar than they make.": {
+    "zh": "今天叶片消耗的糖多于制造的糖。",
+    "ms": "Hari ini daun membakar lebih banyak gula daripada yang dihasilkan."
+  },
+  "{g} g sugar per m² of leaf today": {
+    "zh": "今天每平方米叶片 {g} 克糖",
+    "ms": "{g} g gula bagi setiap m² daun hari ini"
+  },
+  "Same as {c} g CO₂ per m² of leaf": {
+    "zh": "相当于每平方米叶片 {c} 克 CO₂",
+    "ms": "Sama dengan {c} g CO₂ bagi setiap m² daun"
+  },
+  "What held it back most: {f}": {
+    "zh": "今天最主要的限制因素：{f}",
+    "ms": "Faktor paling menghadkan: {f}"
+  },
+  "Heat": {
+    "zh": "高温",
+    "ms": "Panas"
+  },
+  "Cool temperature": {
+    "zh": "低温",
+    "ms": "Suhu sejuk"
+  },
+  "Cloud or low light. This is normal weather, so there is nothing to do.": {
+    "zh": "云层或光照不足。这是正常天气，无需处理。",
+    "ms": "Awan atau cahaya rendah. Ini cuaca biasa, jadi tiada apa yang perlu dibuat."
+  },
+  "The leaves slow down in the hottest hours. Keeping the soil moist and mulched helps the tree cope.": {
+    "zh": "最热的时段叶片会减慢光合作用。保持土壤湿润并做好覆盖，有助于树木应对高温。",
+    "ms": "Daun menjadi perlahan pada waktu paling panas. Tanah yang lembap dan bersungkup membantu pokok bertahan."
+  },
+  "Cool weather slows the leaves. Nothing to do; they recover as it warms up.": {
+    "zh": "天气偏凉会减慢叶片光合作用。无需处理，天气回暖后会恢复。",
+    "ms": "Cuaca sejuk memperlahankan daun. Tiada apa yang perlu dibuat; ia pulih apabila cuaca panas semula."
+  },
+  "Dry air makes the leaves close their pores around midday to save water. Keeping the soil moist and mulched helps.": {
+    "zh": "空气干燥时，叶片会在中午前后关闭气孔以保存水分。保持土壤湿润并做好覆盖会有帮助。",
+    "ms": "Udara kering membuat daun menutup liang sekitar tengah hari untuk menjimatkan air. Tanah yang lembap dan bersungkup membantu."
+  },
+  "Your water setting held it back. If the soil really is dry, watering will help.": {
+    "zh": "您设定的水分充足度限制了结果。如果土壤确实干燥，浇水会有帮助。",
+    "ms": "Tetapan air anda yang menghadkannya. Jika tanah memang kering, penyiraman akan membantu."
+  },
+  "Your leaf health setting held it back. Damaged or diseased leaves make less sugar.": {
+    "zh": "您设定的叶片生理能力限制了结果。受损或患病的叶片制造的糖较少。",
+    "ms": "Tetapan kesihatan daun anda yang menghadkannya. Daun yang rosak atau berpenyakit menghasilkan kurang gula."
+  },
+  "CO₂ level held it back. There is nothing practical to change in the field.": {
+    "zh": "CO₂ 浓度限制了结果。田间无法实际调整。",
+    "ms": "Paras CO₂ yang menghadkannya. Tiada yang praktikal untuk diubah di ladang."
+  },
+  "Load today’s weather on the Location tab to get a verdict.": {
+    "zh": "请在“位置”页加载今日天气以获得结论。",
+    "ms": "Muatkan cuaca hari ini di tab Lokasi untuk mendapat keputusan."
+  },
+  "No verdict: complete all calculation inputs on the Location tab.": {
+    "zh": "无法得出结论：请在“位置”页填写所有计算输入。",
+    "ms": "Tiada keputusan: lengkapkan semua input pengiraan di tab Lokasi."
+  },
+  "No verdict: the forecast is missing {n} of 24 hours, so the day cannot be added up. Try Refresh or another weather model.": {
+    "zh": "无法得出结论：预报缺少 24 小时中的 {n} 小时，无法计算全天总量。请刷新或换用其他天气模型。",
+    "ms": "Tiada keputusan: ramalan kehilangan {n} daripada 24 jam, jadi jumlah sehari tidak dapat dikira. Cuba Muat semula atau model cuaca lain."
+  },
+  "This counts the leaves only. Trunk, roots and fruit also use sugar, so a tree carrying fruit needs a clear gain, not just break-even.": {
+    "zh": "此结果只计算叶片。树干、根系和果实也会消耗糖，因此挂果的树需要明显的盈余，而不只是收支持平。",
+    "ms": "Ini mengira daun sahaja. Batang, akar dan buah juga menggunakan gula, jadi pokok yang berbuah memerlukan untung yang jelas, bukan sekadar seimbang."
+  },
+  "At the selected hour the leaf is gaining sugar.": {
+    "zh": "在所选时段，叶片正在积累糖分。",
+    "ms": "Pada jam terpilih, daun sedang menambah gula."
+  },
+  "At the selected hour the leaf is burning more sugar than it makes.": {
+    "zh": "在所选时段，叶片消耗的糖多于制造的糖。",
+    "ms": "Pada jam terpilih, daun membakar lebih banyak gula daripada yang dihasilkan."
+  },
+  "At the selected hour it is dark, so the leaf is burning a little sugar. That is normal at night.": {
+    "zh": "所选时段天色已黑，叶片在消耗少量糖分。夜间这是正常的。",
+    "ms": "Pada jam terpilih hari gelap, jadi daun membakar sedikit gula. Ini biasa pada waktu malam."
+  },
+  "With these inputs the leaf is gaining sugar.": {
+    "zh": "按这些输入，叶片正在积累糖分。",
+    "ms": "Dengan input ini, daun sedang menambah gula."
+  },
+  "With these inputs the leaf is burning more sugar than it makes.": {
+    "zh": "按这些输入，叶片消耗的糖多于制造的糖。",
+    "ms": "Dengan input ini, daun membakar lebih banyak gula daripada yang dihasilkan."
+  },
   "Today’s field report": {
     "zh": "今日田间报告",
     "ms": "Laporan lapangan hari ini"

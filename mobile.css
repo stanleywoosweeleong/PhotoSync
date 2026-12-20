@@ -111,3 +111,25 @@ html.picking,html.picking body{overflow:hidden}
 .tab-hidden{display:none!important}
 @media(min-width:900px){.layout>.camera,.layout>.history{grid-column:1/-1}}
 @media(max-width:520px){.tabbar{gap:4px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.tab{flex-direction:column;gap:3px;min-height:60px;padding:6px 2px;font-size:.9375rem}}
+
+/* Daily carbon verdict card (top of the Report tab) and selected-hour line. */
+.layout>.verdict{order:5;grid-column:1/-1}
+.verdict{border-width:3px;color:#17251f}
+.verdict h2{font-size:1.125rem;color:#17251f}
+.verdict-art{display:block;width:100%;max-width:360px;height:auto;margin:6px auto 4px}
+.verdict-headline{font-size:2.125rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.15}
+.verdict-meaning{font-size:1.125rem;font-weight:600;line-height:1.5;margin:0 0 12px}
+.verdict-amount strong{display:block;font-size:1.75rem;font-variant-numeric:tabular-nums}
+.verdict-amount small{display:block;font-size:1rem;color:#2c3b33;margin-top:4px}
+.verdict-why{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#ffffffb3}
+.verdict-why b{display:block;font-size:1.125rem}
+.verdict-why p{font-size:1.0625rem;line-height:1.55;margin:6px 0 0}
+.verdict-limit{font-size:1rem;line-height:1.55;color:#2c3b33;margin:14px 0 0;font-weight:500}
+.verdict[data-state="gain"]{background:#e6f4e1;border-color:#2b694c}.verdict[data-state="gain"] .verdict-headline{color:#1d5b3a}
+.verdict[data-state="even"]{background:#fff3dd;border-color:#c9922e}.verdict[data-state="even"] .verdict-headline{color:#7a5512}
+.verdict[data-state="deficit"]{background:#fbe9e4;border-color:#b0472f}.verdict[data-state="deficit"] .verdict-headline{color:#8f3420}
+.verdict[data-state="none"]{background:#f7f2e6;border-color:#8d641b}.verdict[data-state="none"] .verdict-headline{color:#6e4d10}
+.now-line{margin:12px 0 0;padding:10px 12px;border-radius:9px;font-size:1.0625rem;font-weight:650;line-height:1.45}
+.now-line:empty{display:none}
+.now-line[data-state="gain"]{background:#e6f4e1;color:#1d5b3a}
+.now-line[data-state="loss"]{background:#fbe9e4;color:#8f3420}
