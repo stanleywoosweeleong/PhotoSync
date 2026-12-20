@@ -24,7 +24,7 @@ function mainLimiter(rows,p){
 function verdict(weather,p){
  if(!weather?.hourly?.time?.length)return {state:'none',reason:'Load today’s weather on the Location tab to get a verdict.'};
  const f=root.ForecastProjection.build(weather,p,root.PhotoSynModel.calculate);
- const inputsOk=root.PhotoSynModel.inputKeys.filter(k=>!['ppfd','temp','air','rh'].includes(k)).every(k=>finite(p[k]));
+ const inputsOk=root.PhotoSynModel.inputKeys.filter(k=>!['ppfd','temp','air','rh','area'].includes(k)).every(k=>finite(p[k]));
  if(!f||!inputsOk)return {state:'none',reason:'No verdict: complete all calculation inputs on the Location tab.'};
  // Loud failure over stale data: a forecast from hours ago or an earlier day gives no verdict.
  if(stale(weather,f.date))return {state:'none',reason:'No verdict: this forecast is out of date. Refresh it on the Location tab.'};

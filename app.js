@@ -4,6 +4,7 @@ const {defaults,profiles,params,calculate,sat}=window.PhotoSynModel;
 const modelNames={ecmwf_ifs:'ECMWF IFS HRES · 9 km',ecmwf_ifs025:'ECMWF IFS · ~25 km',best_match:'Open-Meteo · Best match'};
 const weatherKeys=['temperature_2m','relative_humidity_2m','shortwave_radiation','shortwave_radiation_instant','cloud_cover','wind_speed_10m','precipitation'];
 const inputKeys=[...Object.keys(defaults),...params];
+const BLANK=['ppfd','temp','air','rh','area']; // no example numbers in these fields
 let weather=null, weatherModel=null, requested=null, selected=-1, requestSeq=0, override={ppfd:false,temp:false,air:false,rh:false}, result=null, records=[], photo=null, analysis=null, stream=null, picked=[], mode=null, whiteBalance=[1,1,1], scalePixels=null, overlay=null;
 function number(id){const el=$(id),v=el.valueAsNumber;if(!finite(v))return NaN;return clamp(v,el.min===''?-Infinity:Number(el.min),el.max===''?Infinity:Number(el.max));}
 function values(){let v={crop:$('crop').value};inputKeys.forEach(k=>v[k]=number(k));v.c4=v.crop==='maize';return v;}
@@ -26,7 +27,8 @@ $('gps').addEventListener('click',()=>{if(!navigator.geolocation){status('weathe
 $('locationForm').addEventListener('submit',e=>{e.preventDefault();fetchWeather(validCoords())});$('refresh').addEventListener('click',()=>fetchWeather(validCoords()));['lat','lon','model'].forEach(k=>$(k).addEventListener('change',()=>{invalidateLocation();status('weatherStatus','Location or model changed. Fetch weather to update calculations.')}));$('hour').addEventListener('change',()=>displayWeather(Number($('hour').value)));$('applyWeather').addEventListener('click',()=>applyHour(true));$('crop').addEventListener('change',()=>{profile();saveSettings()});
 inputKeys.forEach(k=>$(k).addEventListener('input',()=>{saveSettings();if(k in override){override[k]=true;setSource(k,'Manual override')}if((k==='exposure'||k==='parFactor')&&weather&&!override.ppfd)applyHour(false);else render()}));
 ['ppfd','temp','rh','water'].forEach(k=>$(k+'Range').addEventListener('input',()=>{$(k).value=$(k+'Range').value;$(k).dispatchEvent(new Event('input'))}));
-$('reset').addEventListener('click',()=>{$('crop').value='durian';Object.entries(defaults).forEach(([k,v])=>$(k).value=v);profile();Object.keys(override).forEach(k=>{override[k]=false;setSource(k,'Manual')});if(weather)applyHour(true);else render();saveSettings()});
+$('reset').addEventListener('click',()=>{$('crop').value='durian';// Example readings and leaf area start blank: the user's own numbers or the forecast fill them.
+Object.entries(defaults).forEach(([k,v])=>$(k).value=BLANK.includes(k)?'':v);profile();Object.keys(override).forEach(k=>{override[k]=false;setSource(k,'Manual')});if(weather)applyHour(true);else render();saveSettings()});
 function setupCanvas(id){const c=$(id);const width=c.clientWidth||300,height=c.clientHeight||220,dpr=Math.min(3,(window.devicePixelRatio||1)*(c.currentCSSZoom||1));c.width=width*dpr;c.height=height*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w:width,h:height};}
 // Round axis steps (1, 2, 2.5, 5 × 10ⁿ) so tick labels read 0, 5, 10… not 1.3, 7.5, 13.8.
 function niceStep(x){if(!(x>0))return 1;const p=10**Math.floor(Math.log10(x));for(const m of [1,2,2.5,5,10])if(m*p>=x-1e-12)return m*p;return 10*p}
@@ -129,7 +131,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catc
 
 window.addEventListener('photosyn-language-change',()=>{render();showLog();window.PhotoSynI18n.apply();});
 
-function saveSettings(){try{const p=values();const saved={crop:p.crop};for(const k of inputKeys)if(!['ppfd','temp','air','rh'].includes(k)&&finite(p[k]))saved[k]=p[k];localStorage.setItem('photosyn-settings-v1',JSON.stringify(saved))}catch{}}
-function restoreSettings(){try{const p=JSON.parse(localStorage.getItem('photosyn-settings-v1')||'null');if(!p||(!profiles[p.crop]&&p.crop!=='custom'))return;$('crop').value=p.crop;if(profiles[p.crop])params.forEach((k,i)=>$(k).value=profiles[p.crop][i]);for(const k of inputKeys)if(!['ppfd','temp','air','rh'].includes(k)&&finite(p[k])){const e=$(k);e.value=clamp(p[k],e.min===''?-Infinity:Number(e.min),e.max===''?Infinity:Number(e.max))}}catch{}}
+function saveSettings(){try{const p=values();const saved={crop:p.crop,v:2};for(const k of inputKeys)if(!['ppfd','temp','air','rh'].includes(k)&&finite(p[k]))saved[k]=p[k];localStorage.setItem('photosyn-settings-v1',JSON.stringify(saved))}catch{}}
+function restoreSettings(){try{const p=JSON.parse(localStorage.getItem('photosyn-settings-v1')||'null');if(!p||(!profiles[p.crop]&&p.crop!=='custom'))return;$('crop').value=p.crop;if(profiles[p.crop])params.forEach((k,i)=>$(k).value=profiles[p.crop][i]);for(const k of inputKeys)if(!['ppfd','temp','air','rh'].includes(k)&&finite(p[k])&&!(k==='area'&&!p.v&&p[k]===100)){const e=$(k);e.value=clamp(p[k],e.min===''?-Infinity:Number(e.min),e.max===''?Infinity:Number(e.max))}}catch{}}
 
 $('forgetLocation').addEventListener('click',()=>{try{localStorage.removeItem('photosyn-location')}catch{}$('lat').value='';$('lon').value='';invalidateLocation();status('weatherStatus','Saved location cleared from this device. Existing field logs are unchanged.');});

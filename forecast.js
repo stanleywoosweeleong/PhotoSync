@@ -24,20 +24,20 @@ function build(weather,p,calculate){
   const radiation=h.shortwave_radiation?.[i],temp=h.temperature_2m?.[i],rh=h.relative_humidity_2m?.[i];
   const ppfd=finite(radiation)?Math.max(0,radiation)*p.parFactor*p.exposure/100:null;
   const r=[radiation,temp,rh,ppfd].every(finite)?calculate({...p,ppfd,temp,air:temp,rh}):null;
-  const valid=!!r&&finite(r.net)&&finite(r.gross)&&finite(p.area);
+  const valid=!!r&&finite(r.net)&&finite(r.gross),hasArea=finite(p.area);
   const carbon=valid?r.net*3600*44/1e6:null;
   const light=valid?ppfd*3600/1e6:null;
   if(valid)validHours++;
   cumulative=valid&&cumulative!==null?cumulative+carbon:null;
   cumulativeLight=valid&&cumulativeLight!==null?cumulativeLight+light:null;
-  return {vpd:valid?r.vpd:null,temp:valid?temp:null,limiter:valid?r.limiter:null,cloud:finite(h.cloud_cover?.[i])?h.cloud_cover[i]:null,compensation:valid?compensation({...p,temp,air:temp,rh},calculate):null,hour:hour+.5,start:hour,end:hour+1,label:String(hour).padStart(2,'0')+':00–'+String(hour+1).padStart(2,'0')+':00',ppfd:valid?ppfd:null,net:valid?r.net:null,gross:valid?r.gross:null,carbon,leafMg:valid?carbon*p.area/10:null,cumulative,cumulativeLeafMg:cumulative===null?null:cumulative*p.area/10};
+  return {vpd:valid?r.vpd:null,temp:valid?temp:null,limiter:valid?r.limiter:null,cloud:finite(h.cloud_cover?.[i])?h.cloud_cover[i]:null,compensation:valid?compensation({...p,temp,air:temp,rh},calculate):null,hour:hour+.5,start:hour,end:hour+1,label:String(hour).padStart(2,'0')+':00–'+String(hour+1).padStart(2,'0')+':00',ppfd:valid?ppfd:null,net:valid?r.net:null,gross:valid?r.gross:null,carbon,leafMg:valid&&hasArea?carbon*p.area/10:null,cumulative,cumulativeLeafMg:cumulative===null||!hasArea?null:cumulative*p.area/10};
  });
  const dayIndex=weather.daily?.time?.indexOf(date)??-1;
  const solar=key=>{const value=weather.daily?.[key]?.[dayIndex];return typeof value==='string'&&value.startsWith(date+'T')&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)?value.slice(11,16):null};
  const windows=[];
  for(const row of rows){if(finite(row.net)&&row.net>0.000001){const last=windows[windows.length-1];if(last&&last.end===row.start)last.end=row.end;else windows.push({start:row.start,end:row.end})}}
  const balance=validHours!==24?null:Math.abs(cumulative)<0.005?'balanced':cumulative>0?'surplus':'deficit';
- return {date,rows,sunrise:solar('sunrise'),sunset:solar('sunset'),windows,balance,validHours,complete:validHours===24,daily:cumulative,dli:cumulativeLight,leafMg:cumulative===null?null:cumulative*p.area/10};
+ return {date,rows,sunrise:solar('sunrise'),sunset:solar('sunset'),windows,balance,validHours,complete:validHours===24,daily:cumulative,dli:cumulativeLight,leafMg:cumulative===null||!finite(p.area)?null:cumulative*p.area/10};
 }
 const api={build,compensation};if(typeof module==='object'&&module.exports)module.exports=api;else root.ForecastProjection=api;
 })(typeof globalThis==='object'?globalThis:this);
