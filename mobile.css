@@ -202,3 +202,6 @@ footer .wb-row{display:inline-block;margin-top:8px;color:inherit}footer .wb-link
 .fetch-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:6px;padding:10px 16px;border:0;border-radius:12px;background:#1f5a40;color:#fff;font-size:1.1875rem;font-weight:700;box-shadow:0 4px 12px rgba(22,47,41,.28);cursor:pointer;touch-action:manipulation}
 .fetch-btn:hover{background:#174a34}.fetch-btn:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(22,47,41,.28)}.fetch-btn:disabled{background:#6f8a7c;box-shadow:none;cursor:default}.fetch-btn svg{flex:none}
 .choices[data-for="model"] .choice[aria-pressed="true"]{background:#e2efd9;border:3px solid #2c644c;color:#12301f;font-weight:700}
+/* Chinese: the hero title 光合作用估算器 stays on one line (the line break is only for English and Malay). */
+html[lang="zh-Hans"] .intro h1 br{display:none}
+html[lang="zh-Hans"] .intro h1{font-size:clamp(30px,9vw,52px);word-break:keep-all}
