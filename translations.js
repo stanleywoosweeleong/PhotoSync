@@ -1507,10 +1507,6 @@ window.PhotoSynMessages = {
     "zh": "清除已保存位置",
     "ms": "Lupakan lokasi disimpan"
   },
-  "One location is remembered on this device. Opening the app refreshes its forecast using Open-Meteo. A new location replaces the previous one.": {
-    "zh": "此设备记住一个位置。打开软件时通过 Open-Meteo 刷新预报。新位置将替换旧位置。",
-    "ms": "Satu lokasi diingati pada peranti ini. Membuka aplikasi memuat semula ramalannya melalui Open-Meteo. Lokasi baharu menggantikan lokasi terdahulu."
-  },
   "Incomplete forecast: missing totals are not treated as zero.": {
     "zh": "预报不完整：缺失总量不会按零处理。",
     "ms": "Ramalan tidak lengkap: jumlah yang tiada tidak dianggap sifar."
@@ -1638,5 +1634,9 @@ window.PhotoSynMessages = {
   "A new version is ready. Tap to update.": {
     "zh": "新版本已就绪，点此更新。",
     "ms": "Versi baharu sedia. Ketik untuk mengemas kini."
+  },
+  "One location and the chosen weather model are remembered on this device. Each time you open the app, it fetches the latest forecast for the current hour with that model. A new location replaces the previous one.": {
+    "zh": "此设备会记住一个位置和所选天气模型。每次打开软件时，会用该模型自动获取当前时段的最新预报。新位置将替换旧位置。",
+    "ms": "Satu lokasi dan model cuaca yang dipilih diingati pada peranti ini. Setiap kali aplikasi dibuka, ramalan terkini untuk jam semasa diambil dengan model itu. Lokasi baharu menggantikan lokasi terdahulu."
   }
 };

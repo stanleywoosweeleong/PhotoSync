@@ -198,3 +198,7 @@ footer .wb-row{display:inline-block;margin-top:8px;color:inherit}footer .wb-link
 .update-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;width:min(92vw,420px);min-height:52px;padding:12px 16px;border:0;border-radius:12px;background:#162f29;color:#fff;font:600 1.0625rem system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);cursor:pointer}
 /* Chart legends: each colour mark stays on the same line as its own label. */
 .legend{column-gap:18px;row-gap:6px}.legend .key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.legend .key i{flex:none;margin-left:0}
+/* Fetch weather is the main action; the chosen model shows as a light, ticked choice so the two never look alike. */
+.fetch-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:6px;padding:10px 16px;border:0;border-radius:12px;background:#1f5a40;color:#fff;font-size:1.1875rem;font-weight:700;box-shadow:0 4px 12px rgba(22,47,41,.28);cursor:pointer;touch-action:manipulation}
+.fetch-btn:hover{background:#174a34}.fetch-btn:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(22,47,41,.28)}.fetch-btn:disabled{background:#6f8a7c;box-shadow:none;cursor:default}.fetch-btn svg{flex:none}
+.choices[data-for="model"] .choice[aria-pressed="true"]{background:#e2efd9;border:3px solid #2c644c;color:#12301f;font-weight:700}
